@@ -34,3 +34,6 @@ staging/
 __pycache__/
 *.pyc
 *.pre-extraction
+
+# Local development backups
+*.v0.2-backup

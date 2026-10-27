@@ -27,4 +27,3 @@ def extract_id(filename):
         }[legacy.group(1).lower()]
 
     return None
-
