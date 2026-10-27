@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Private test data and model transcripts
+tests/results/
+*.jsonl
+*.audit.json
+*.err
+
+# Private Wiki and backups
+backups/
+wiki/
+*.tar.gz
+*.tar.zst
+
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Local caches
+.cache/
+*.log
