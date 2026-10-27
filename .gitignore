@@ -26,3 +26,11 @@ wiki/
 # Local caches
 .cache/
 *.log
+
+# Story Architect incoming manuscripts
+staging/
+
+# Python development artifacts
+__pycache__/
+*.pyc
+*.pre-extraction
