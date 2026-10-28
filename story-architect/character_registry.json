@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.8",
+  "policy": {"curated_only": true, "automatic_identity_merge": false},
+  "characters": [
+    {"character_id": "CC-CHR-001", "canonical_name": "Carrie Ko", "aliases": ["Carrie Ko", "柯嘉莉", "嘉莉", "Carrie"]},
+    {"character_id": "CC-CHR-002", "canonical_name": "Natalica", "aliases": ["Natalica", "娜塔莉卡", "Shadow Cub", "暗影幼崽"]},
+    {"character_id": "CC-AI-001", "canonical_name": "ORSIRIS", "aliases": ["ORSIRIS"]},
+    {"character_id": "CC-AI-002", "canonical_name": "HESTIA", "aliases": ["HESTIA"]},
+    {"character_id": "CC-CHR-003", "canonical_name": "Aether Gear", "aliases": ["Aether Gear", "乙太齒輪"]},
+    {"character_id": "CC-CHR-004", "canonical_name": "Sapphire Fox", "aliases": ["Sapphire Fox"]}
+  ]
+}
