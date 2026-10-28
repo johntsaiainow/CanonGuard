@@ -50,5 +50,40 @@ class EventEvidenceTests(unittest.TestCase):
             validate_registry(self.root, new_registry([event]))
 
 
+    def test_symlink_source_rejected(self):
+        with tempfile.TemporaryDirectory() as external:
+            outside = Path(external) / "outside.md"
+            outside.write_text("secret", encoding="utf-8")
+            (self.root / "linked.md").symlink_to(outside)
+
+            with self.assertRaises(ValueError):
+                make_evidence(self.root, "linked.md", 1)
+
+    def test_source_changed_without_line_change(self):
+        evidence = make_evidence(self.root, "S01E01.md", 2)
+
+        event = candidate(
+            self.root,
+            event_id="evt-1",
+            summary="Device activation",
+            evidence=evidence,
+            evidence_kind="depicted_event",
+        )
+
+        (self.root / "S01E01.md").write_bytes(
+            b"Revised opening\nA device activates.\n"
+        )
+
+        result = validate_registry(
+            self.root,
+            new_registry([event]),
+        )
+
+        self.assertEqual(
+            result["results"][0]["evidence_statuses"],
+            ["SOURCE_CHANGED"],
+        )
+
+
 if __name__ == '__main__':
     unittest.main()
