@@ -29,6 +29,27 @@ ACT = re.compile(
     r"^ACT\s+(?:[IVX]+|\d+)\b", re.I
 )
 
+PROLOGUE = re.compile(
+    r"^PROLOGUE(?:\s*\([^\n]*\))?$", re.I
+)
+
+PREFACE = re.compile(
+    r"^前言\s*[：:]\s*\S"
+)
+
+NEXT_CHAPTER = re.compile(
+    r"^後續篇章$"
+)
+
+TEASER = re.compile(
+    r"^TEASER(?:\s*[—–:-]\s*\S|$)", re.I
+)
+
+VERSION = re.compile(
+    r"^\*{0,2}Version\s+(?:[IVX]+|\d+)\s*:\s*\S",
+    re.I,
+)
+
 CHINESE_ACT = re.compile(
     r"^第[一二三四五六七八九十百零〇兩\d]+幕"
 )
@@ -43,6 +64,22 @@ END = re.compile(
 
 EPISODE_TITLE = re.compile(
     r"^S-?\d+E\d+\s*[-—–:]", re.I
+)
+
+SERIES_TITLE = re.compile(
+    r"^Combat Cinderella$", re.I
+)
+
+SEASON_EPISODE_LABEL = re.compile(
+    r"^Season\s+\d+\s*,\s*Episode\s+\d+$", re.I
+)
+
+ORSIRIS_TITLE = re.compile(
+    r"^ORSIRIS｜[^\n]+$"
+)
+
+SPECIAL_EPISODE_TITLE = re.compile(
+    r"^S\d+SP\d+\s*[-—–:]\s*\S", re.I
 )
 
 METADATA = {
@@ -77,6 +114,21 @@ def classify_heading(heading, document_type):
     if SPECIAL.match(value):
         return "STRUCTURAL_HEADING", "SPECIAL_SECTION", True
 
+    if PROLOGUE.fullmatch(value):
+        return "STRUCTURAL_HEADING", "PROLOGUE_CONTAINER", True
+
+    if PREFACE.match(value):
+        return "STRUCTURAL_HEADING", "PREFACE_HEADING", True
+
+    if NEXT_CHAPTER.fullmatch(value):
+        return "STRUCTURAL_HEADING", "NEXT_CHAPTER_PREVIEW", True
+
+    if TEASER.match(value):
+        return "STRUCTURAL_HEADING", "TEASER_SECTION", True
+
+    if VERSION.match(value):
+        return "STRUCTURAL_HEADING", "ALTERNATIVE_VERSION", True
+
     if ACT.match(value) or CHINESE_ACT.match(value):
         return "STRUCTURAL_HEADING", "ACT_HEADING", False
 
@@ -88,6 +140,21 @@ def classify_heading(heading, document_type):
 
     if EPISODE_TITLE.match(value):
         return "METADATA", "EPISODE_TITLE", False
+
+    if SERIES_TITLE.fullmatch(value):
+        return "METADATA", "SERIES_TITLE", False
+
+    if SEASON_EPISODE_LABEL.fullmatch(value):
+        return "METADATA", "SEASON_EPISODE_LABEL", False
+
+    if ORSIRIS_TITLE.fullmatch(value):
+        return "METADATA", "BILINGUAL_TITLE", False
+
+    if SPECIAL_EPISODE_TITLE.match(value):
+        return "METADATA", "SPECIAL_EPISODE_TITLE", False
+
+    if value == "本集收束重點":
+        return "METADATA", "EPISODE_EDITORIAL_SUMMARY", False
 
     if value in METADATA:
         return "METADATA", "KNOWN_METADATA", False
