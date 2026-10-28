@@ -12,6 +12,8 @@ from evidence_provenance import _safe_source, verify_evidence
 
 KINDS = frozenset({'mention', 'assertion', 'depicted_event', 'inference'})
 STATUSES = frozenset({'candidate', 'reviewed', 'rejected'})
+LEGACY_SCHEMA = '1.1.0-alpha1'
+STABLE_SCHEMA = '1.1.0'
 
 
 def _sha(data):
@@ -36,8 +38,10 @@ def make_evidence(incoming, source_path, source_line):
 
 
 def candidate(incoming, *, event_id, summary, evidence, evidence_kind,
-              episode_key=None, scene_node_id=None):
+              episode_key=None, scene_node_id=None, schema_version=STABLE_SCHEMA):
     """Build a reviewer-proposed candidate; does not claim canonical truth."""
+    if schema_version not in (LEGACY_SCHEMA, STABLE_SCHEMA):
+        raise ValueError('unsupported candidate schema')
     if not isinstance(event_id, str) or not event_id.strip():
         raise ValueError('event_id required')
     if not isinstance(summary, str) or not summary.strip():
@@ -49,7 +53,7 @@ def candidate(incoming, *, event_id, summary, evidence, evidence_kind,
     result = verify_evidence(incoming, evidence)
     if result['status'] != 'VERIFIED':
         raise ValueError('source evidence is not verified: ' + result['status'])
-    return {'schema_version': '1.1.0-alpha1', 'event_id': event_id,
+    return {'schema_version': schema_version, 'event_id': event_id,
             'status': 'candidate', 'summary': summary,
             'evidence_kind': evidence_kind,
             'episode_key': episode_key, 'scene_node_id': scene_node_id,
@@ -62,6 +66,7 @@ def validate_registry(incoming, registry):
     """Validate an untrusted registry and report verification for every anchor."""
     if not isinstance(registry, dict) or registry.get('schema_version') not in ('1.1.0-alpha1', '1.1.0'):
         raise ValueError('unsupported registry schema')
+    registry_schema = registry['schema_version']
     events = registry.get('events')
     if not isinstance(events, list):
         raise ValueError('events must be an array')
@@ -70,6 +75,10 @@ def validate_registry(incoming, registry):
     for event in events:
         if not isinstance(event, dict):
             raise ValueError('event must be an object')
+        event_schema = event.get('schema_version')
+        allowed = (LEGACY_SCHEMA,) if registry_schema == LEGACY_SCHEMA else (LEGACY_SCHEMA, STABLE_SCHEMA)
+        if event_schema not in allowed:
+            raise ValueError('unsupported or incompatible event schema')
         event_id = event.get('event_id')
         if not isinstance(event_id, str) or not event_id.strip() or event_id in ids:
             raise ValueError('missing or duplicate event_id')
@@ -77,7 +86,7 @@ def validate_registry(incoming, registry):
         if event.get('status') not in STATUSES or event.get('evidence_kind') not in KINDS:
             raise ValueError('invalid status or evidence_kind')
         if event.get('canon_confirmed') is not False:
-            raise ValueError('alpha registry cannot assert canon')
+            raise ValueError('registry cannot assert canon')
         evidence = event.get('evidence')
         if not isinstance(evidence, list) or not evidence:
             raise ValueError('event requires evidence')
@@ -85,11 +94,13 @@ def validate_registry(incoming, registry):
         results.append({'event_id': event_id, 'evidence_statuses':
                         [check['status'] for check in checks],
                         'verified': all(check['status'] == 'VERIFIED' for check in checks)})
-    return {'schema_version': '1.1.0-alpha1', 'event_count': len(results),
+    return {'schema_version': STABLE_SCHEMA, 'event_count': len(results),
             'all_verified': all(r['verified'] for r in results), 'results': results}
 
 
-def new_registry(events=()):
-    return {'schema_version': '1.1.0-alpha1', 'policy': {
+def new_registry(events=(), *, schema_version=STABLE_SCHEMA):
+    if schema_version not in (LEGACY_SCHEMA, STABLE_SCHEMA):
+        raise ValueError('unsupported registry schema')
+    return {'schema_version': schema_version, 'policy': {
         'read_only_manuscripts': True, 'automatic_canon_mutation': False,
         'event_candidate_is_canon': False}, 'events': list(events)}

@@ -12,8 +12,10 @@ RELATIONS = frozenset({'SAME_EVENT_CANDIDATE', 'RELATED_EVENT',
                        'CONTRADICTORY_ACCOUNT'})
 
 
-def new_graph(links=()):
-    return {'schema_version': SCHEMA,
+def new_graph(links=(), *, schema_version='1.1.0'):
+    if schema_version not in (SCHEMA, '1.1.0'):
+        raise ValueError('unsupported graph schema')
+    return {'schema_version': schema_version,
             'policy': {'read_only_manuscripts': True,
                        'automatic_canon_mutation': False,
                        'text_similarity_proves_identity': False,
@@ -114,7 +116,7 @@ def validate_graph(incoming, graph, event_registry):
             diagnostics.append({'type': 'MULTIPLE_RELATION_CANDIDATES',
                                 'event_ids': list(pair),
                                 'relations': sorted(relations)})
-    return {'schema_version': SCHEMA, 'link_count': len(results),
+    return {'schema_version': '1.1.0', 'link_count': len(results),
             'event_evidence_all_verified': event_report['all_verified'],
             'all_verified': event_report['all_verified'] and all(r['verified'] for r in results),
             'review_required': bool(diagnostics), 'diagnostics': diagnostics,

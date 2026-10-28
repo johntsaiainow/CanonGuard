@@ -9,7 +9,8 @@ from character_participation import validate_graph as validate_participation, qu
 from temporal_relationship import validate_graph as validate_temporal, query as query_temporal
 from cross_episode_link import validate_graph as validate_cross, query as query_cross
 
-SCHEMA = '1.1.0-alpha5'
+SCHEMA = '1.1.0'
+LEGACY_SCHEMA = '1.1.0-alpha5'
 
 
 def build_report(incoming, events, *, characters=None, participation=None,

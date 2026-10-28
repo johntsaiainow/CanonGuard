@@ -29,10 +29,14 @@ class SchemaCompatibilityTests(unittest.TestCase):
         self.cross=cross_graph([cross_link(link_id='x1',left_event_id='e1',right_event_id='e2',relation='RELATED_EVENT',left_evidence=a,right_evidence=b)])
 
     def test_alpha_defaults_unchanged(self):
-        self.assertEqual(self.events['schema_version'],'1.1.0-alpha1')
-        self.assertEqual(self.part['schema_version'],'1.1.0-alpha2')
-        self.assertEqual(self.temp['schema_version'],'1.1.0-alpha3')
-        self.assertEqual(self.cross['schema_version'],'1.1.0-alpha4')
+        self.assertEqual(self.events['schema_version'], '1.1.0')
+        self.assertEqual(
+            __import__('event_evidence').new_registry(schema_version='1.1.0-alpha1')['schema_version'],
+            '1.1.0-alpha1'
+        )
+        self.assertEqual(self.part['schema_version'],'1.1.0')
+        self.assertEqual(self.temp['schema_version'],'1.1.0')
+        self.assertEqual(self.cross['schema_version'],'1.1.0')
 
     def test_stable_registry_accepts_alpha_events_without_rewriting(self):
         stable=copy.deepcopy(self.events)

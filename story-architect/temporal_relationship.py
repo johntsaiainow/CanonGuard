@@ -11,8 +11,10 @@ SCHEMA = '1.1.0-alpha3'
 RELATIONS = frozenset({'BEFORE', 'AFTER', 'OVERLAPS', 'UNKNOWN'})
 
 
-def new_graph(links=()):
-    return {'schema_version': SCHEMA, 'policy': {
+def new_graph(links=(), *, schema_version='1.1.0'):
+    if schema_version not in (SCHEMA, '1.1.0'):
+        raise ValueError('unsupported graph schema')
+    return {'schema_version': schema_version, 'policy': {
         'read_only_manuscripts': True, 'automatic_canon_mutation': False,
         'document_order_is_story_time': False, 'verified_evidence_is_canon': False,
         'transitive_inference_is_canon': False}, 'links': deepcopy(list(links))}
@@ -145,7 +147,7 @@ def validate_graph(incoming, graph, event_registry):
         diagnostics.append({'type': 'ORDER_CYCLE', 'event_ids': group})
     for pair in overlap_order:
         diagnostics.append({'type': 'ORDER_OVERLAP_CONFLICT', 'event_ids': pair})
-    return {'schema_version': SCHEMA, 'link_count': len(rows),
+    return {'schema_version': '1.1.0', 'link_count': len(rows),
             'event_evidence_all_verified': event_report['all_verified'],
             'all_verified': event_report['all_verified'] and all(r['verified'] for r in rows),
             'review_required': bool(diagnostics), 'diagnostics': diagnostics,

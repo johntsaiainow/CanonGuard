@@ -10,8 +10,10 @@ SCHEMA = '1.1.0-alpha2'
 RELATIONS = frozenset({'mentioned', 'speaker', 'witness', 'participant', 'inferred'})
 
 
-def new_graph(links=()):
-    return {'schema_version': SCHEMA, 'policy': {
+def new_graph(links=(), *, schema_version='1.1.0'):
+    if schema_version not in (SCHEMA, '1.1.0'):
+        raise ValueError('unsupported graph schema')
+    return {'schema_version': schema_version, 'policy': {
         'read_only_manuscripts': True, 'automatic_canon_mutation': False,
         'verified_evidence_is_canon': False}, 'links': deepcopy(list(links))}
 
@@ -85,7 +87,7 @@ def validate_graph(incoming, graph, event_registry, characters):
                         'evidence_status': verification['status'],
                         'verified': verification['status'] == 'VERIFIED',
                         'canon_confirmed': False})
-    return {'schema_version': SCHEMA, 'link_count': len(results),
+    return {'schema_version': '1.1.0', 'link_count': len(results),
             'event_evidence_all_verified': event_validation['all_verified'],
             'all_verified': event_validation['all_verified'] and all(x['verified'] for x in results),
             'results': results}
