@@ -1,0 +1,21 @@
+{
+  "schema_version": "0.9",
+  "policy": {
+    "read_only": true,
+    "automatic_verification": false,
+    "automatic_canon_mutation": false,
+    "episode_order_is_not_story_chronology": true
+  },
+  "rules": [
+    {
+      "rule_id": "CC-CANON-DRAFT-001",
+      "subject": "Banshee",
+      "predicate": "prototype_status",
+      "value": "NOT_COMPLETED",
+      "scope": {"through_episode": "S02E05"},
+      "status": "REVIEW_REQUIRED",
+      "sources": [],
+      "review_note": "User-provided canon assertion; add manuscript or approved canon source references and explicit review before verification. Episode boundary is a narrative scope, not a story date."
+    }
+  ]
+}
