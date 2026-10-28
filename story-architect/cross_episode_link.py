@@ -52,7 +52,7 @@ def validate_graph(incoming, graph, event_registry):
     Stale evidence is reported, not silently dropped. Diagnostics are review
     prompts, not verdicts about the manuscript or its canon.
     """
-    if not isinstance(graph, dict) or graph.get('schema_version') != SCHEMA:
+    if not isinstance(graph, dict) or graph.get('schema_version') not in (SCHEMA, '1.1.0'):
         raise ValueError('unsupported cross-episode graph schema')
     links = graph.get('links')
     if not isinstance(links, list):

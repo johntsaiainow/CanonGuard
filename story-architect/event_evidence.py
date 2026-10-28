@@ -60,7 +60,7 @@ def candidate(incoming, *, event_id, summary, evidence, evidence_kind,
 
 def validate_registry(incoming, registry):
     """Validate an untrusted registry and report verification for every anchor."""
-    if not isinstance(registry, dict) or registry.get('schema_version') != '1.1.0-alpha1':
+    if not isinstance(registry, dict) or registry.get('schema_version') not in ('1.1.0-alpha1', '1.1.0'):
         raise ValueError('unsupported registry schema')
     events = registry.get('events')
     if not isinstance(events, list):

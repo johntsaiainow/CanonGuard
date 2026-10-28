@@ -87,7 +87,7 @@ def validate_graph(incoming, graph, event_registry):
     Conflicts are diagnostics, not verdicts. Stale evidence is excluded from
     ordering analysis but is still reported as unverified.
     """
-    if not isinstance(graph, dict) or graph.get('schema_version') != SCHEMA:
+    if not isinstance(graph, dict) or graph.get('schema_version') not in (SCHEMA, '1.1.0'):
         raise ValueError('unsupported temporal graph schema')
     links = graph.get('links')
     if not isinstance(links, list):

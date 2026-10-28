@@ -40,7 +40,7 @@ def validate_graph(incoming, graph, event_registry, characters):
 
     `characters` is the list returned by character_query.load_registry().
     """
-    if not isinstance(graph, dict) or graph.get('schema_version') != SCHEMA:
+    if not isinstance(graph, dict) or graph.get('schema_version') not in (SCHEMA, '1.1.0'):
         raise ValueError('unsupported participation graph schema')
     links = graph.get('links')
     if not isinstance(links, list):
