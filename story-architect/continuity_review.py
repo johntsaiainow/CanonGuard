@@ -8,6 +8,7 @@ import argparse
 import json
 import re
 from pathlib import Path
+from source_integrity import load_source
 
 STATUS_PATTERNS = {
     'NOT_COMPLETED': re.compile(r'尚未出廠|還沒出廠|未出廠|尚未完成|仍在研發|研發授權|PROTOTYPE DEVELOPMENT AUTHORIZED', re.I),
@@ -21,7 +22,7 @@ def extract_episode(filename):
     return f'S{int(m.group(1)):02d}E{int(m.group(2)):02d}' if m else None
 
 
-def review(incoming, *, subject='Banshee', max_evidence=2000):
+def review(incoming, *, subject='Banshee', max_evidence=2000, recover_invalid_utf8=False):
     incoming = Path(incoming).resolve()
     if not incoming.is_dir():
         raise ValueError(f'incoming directory does not exist: {incoming}')
@@ -38,18 +39,32 @@ def review(incoming, *, subject='Banshee', max_evidence=2000):
         if episode is None:
             continue
         scanned_files += 1
-        try:
-            lines = path.read_text(encoding='utf-8-sig').splitlines()
-        except UnicodeDecodeError as exc:
-            diagnostics.append({'source_path': path.relative_to(incoming).as_posix(), 'issue': 'INVALID_UTF8', 'byte_offset': exc.start})
-            continue
-        for n, line in enumerate(lines, 1):
+        source = None
+        if recover_invalid_utf8:
+            source = load_source(path)
+            lines = [(entry['number'], entry['text'], entry) for entry in source['lines']]
+            if source['invalid_line_numbers']:
+                diagnostics.append({'source_path': path.relative_to(incoming).as_posix(),
+                                    'issue': 'INVALID_UTF8_RECOVERED',
+                                    'invalid_line_numbers': source['invalid_line_numbers'],
+                                    'source_sha256': source['source_sha256']})
+        else:
+            try:
+                lines = [(n, line, None) for n, line in enumerate(path.read_text(encoding='utf-8-sig').splitlines(), 1)]
+            except UnicodeDecodeError as exc:
+                diagnostics.append({'source_path': path.relative_to(incoming).as_posix(), 'issue': 'INVALID_UTF8', 'byte_offset': exc.start})
+                continue
+        for n, line, entry in lines:
             if not subject_rx.search(line):
                 continue
             for status, pattern in STATUS_PATTERNS.items():
                 match = pattern.search(line)
                 if match:
-                    evidence.append({'episode_key': episode, 'source_path': path.relative_to(incoming).as_posix(), 'source_line': n, 'status_mention': status, 'trigger_text': match.group(0), 'source_text': line.strip()})
+                    record = {'episode_key': episode, 'source_path': path.relative_to(incoming).as_posix(), 'source_line': n, 'status_mention': status, 'trigger_text': match.group(0), 'source_text': line.strip()}
+                    if source is not None:
+                        record.update(source_sha256=source['source_sha256'], source_line_sha256=entry['raw_sha256'],
+                                      source_line_encoding_valid=entry['encoding_valid'])
+                    evidence.append(record)
                     if len(evidence) >= max_evidence:
                         diagnostics.append({'issue': 'EVIDENCE_LIMIT_REACHED', 'limit': max_evidence})
                         break
