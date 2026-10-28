@@ -4,6 +4,8 @@
 import importlib.util
 import json
 import unittest
+
+from private_fixture_guard import require_reports
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,6 +32,12 @@ class HeadingAttributionOverlayTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        require_reports(
+            "canonical-scene-v044.json",
+            "structural-index-v045.json",
+            "chronology-evidence-graph-v051.json",
+        )
+
         cls.canonical = load("canonical-scene-v044.json")
         cls.structural = load("structural-index-v045.json")
         cls.graph = load("chronology-evidence-graph-v051.json")

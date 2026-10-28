@@ -2,6 +2,8 @@
 
 import sys
 import unittest
+
+from private_fixture_guard import require_reports
 from pathlib import Path
 
 sys.path.insert(
@@ -164,6 +166,8 @@ class ChronologyEvidenceGraphTests(unittest.TestCase):
 
 
     def test_exact_heading_maps_to_next_canonical_scene(self):
+        require_reports("chronology-evidence-graph-v051.json")
+
         from pathlib import Path
         import json
 
@@ -199,6 +203,11 @@ class ChronologyEvidenceGraphTests(unittest.TestCase):
         self.assertFalse(matched[0]["verified"])
 
     def test_exact_heading_integrity(self):
+        require_reports(
+            "chronology-evidence-graph-v051.json",
+            "canonical-scene-v044.json",
+        )
+
         from pathlib import Path
         import json
 

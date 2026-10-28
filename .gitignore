@@ -37,3 +37,11 @@ __pycache__/
 
 # Local development backups
 *.v0.2-backup
+
+# CanonGuard Alpha 2 local/private artifacts
+*.round*-backup
+*adjudication*.tsv
+*alpha2-candidates*.json
+
+# Local RC1 test backups
+*.rc1-backup
