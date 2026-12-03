@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="CanonGuard shield and evidence manuscript logo">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b172b"/><stop offset="1" stop-color="#1b3c4b"/></linearGradient><linearGradient id="gold" x1="0" x2="1"><stop stop-color="#ba8951"/><stop offset=".5" stop-color="#f7e1ae"/><stop offset="1" stop-color="#ba8951"/></linearGradient></defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<path d="M256 53l162 59v125c0 117-74 188-162 234C168 425 94 354 94 237V112Z" fill="#102638" stroke="url(#gold)" stroke-width="15"/>
+<path d="M256 81l136 49v107c0 97-60 160-136 202C180 397 120 334 120 237V130Z" fill="#17374a" stroke="#628d91" stroke-width="3"/>
+<path d="M178 148h115l43 43v141H178Z" fill="#eee1c8" stroke="#c79c62" stroke-width="8"/>
+<path d="M293 148v43h43" stroke="#c79c62" stroke-width="6" fill="none"/>
+<path d="M200 222h108m-108 27h93m-93 27h68" stroke="#627b83" stroke-width="9" stroke-linecap="round"/>
+<path d="M175 355l51-40 43 22 61-59" fill="none" stroke="#55dbbc" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#65e4cb" stroke="#e8f6e8" stroke-width="4"><circle cx="175" cy="355" r="11"/><circle cx="226" cy="315" r="11"/><circle cx="269" cy="337" r="11"/><circle cx="330" cy="278" r="11"/></g>
+</svg>
