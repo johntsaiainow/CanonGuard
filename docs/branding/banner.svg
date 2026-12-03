@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="CanonGuard — Preserve the Source. Trace the Evidence. Let Humans Decide Canon.">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0a1527"/><stop offset=".58" stop-color="#14263a"/><stop offset="1" stop-color="#0d2130"/></linearGradient>
+<linearGradient id="gold" x1="0" x2="1"><stop stop-color="#c69858"/><stop offset=".53" stop-color="#f4deb1"/><stop offset="1" stop-color="#c69858"/></linearGradient>
+<pattern id="dots" width="32" height="32" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="#7299ab" opacity=".22"/></pattern>
+</defs>
+<rect width="1280" height="400" fill="url(#bg)"/><rect width="1280" height="400" fill="url(#dots)"/>
+<path d="M0 345H1280" stroke="#bc9863" stroke-width="2" opacity=".35"/>
+<path d="M80 72h190" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+<text x="77" y="168" font-family="Georgia,DejaVu Serif,serif" font-weight="bold" font-size="76" fill="#f4e7ce">CanonGuard</text>
+<text x="83" y="207" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" letter-spacing="5" fill="#78d4c5">STORY ARCHITECT  /  EVIDENCE-FIRST</text>
+<text x="82" y="269" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" fill="#d7dfdf">Preserve the Source. Trace the Evidence.</text>
+<text x="82" y="304" font-family="DejaVu Sans,Arial,sans-serif" font-size="24" fill="#d7dfdf">Let Humans Decide Canon.</text>
+<text x="82" y="369" font-family="DejaVu Sans,Arial,sans-serif" font-size="17" letter-spacing="1" fill="#bfab87">READ-ONLY  ·  PROVENANCE  ·  CONTINUITY  ·  AUDIT</text>
+<g transform="translate(865 45)">
+<path d="M170 10l144 51v111c0 102-64 160-144 204C90 332 26 274 26 172V61Z" fill="#182e3f" stroke="url(#gold)" stroke-width="8"/>
+<path d="M170 31l121 43v98c0 83-48 136-121 178C97 308 49 255 49 172V74Z" fill="#0d2536" stroke="#6b8f94" stroke-width="2"/>
+<path d="M96 111h129l27 27v137H96Z" fill="#f1e5cc" stroke="#c79d60" stroke-width="6"/>
+<path d="M225 111v27h27" fill="none" stroke="#c79d60" stroke-width="5"/>
+<path d="M120 168h107M120 194h103M120 220h75" stroke="#657a7f" stroke-width="7" stroke-linecap="round"/>
+<path d="M100 80l0 24m70-39v25m69-10v25" stroke="#f4deb1" stroke-width="4"/>
+<path d="M120 279l38-30 37 20 46-38" stroke="#58d6c3" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#58d6c3" stroke="#dff7ed" stroke-width="3"><circle cx="120" cy="279" r="8"/><circle cx="158" cy="249" r="8"/><circle cx="195" cy="269" r="8"/><circle cx="241" cy="231" r="8"/></g>
+<path d="M18 169h-18m0 0h-45m405-20h48m-46 80h43" stroke="#61b7b2" stroke-width="4" opacity=".7"/>
+<g fill="#eacb8e"><circle cx="-45" cy="169" r="7"/><circle cx="408" cy="149" r="7"/><circle cx="405" cy="229" r="7"/></g>
+</g></svg>
