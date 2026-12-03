@@ -1,7 +1,36 @@
+<p align="center">
+  <img src="docs/branding/banner.svg" width="100%" alt="CanonGuard — Preserve the Source. Trace the Evidence. Let Humans Decide Canon." />
+</p>
+
+<p align="center">
+  <strong>The Guardian of Canon</strong><br />
+  Evidence-first manuscript intelligence, source provenance, and human-reviewed continuity.
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Stable-v1.0.0-c49b60" alt="v1.0.0 stable" />
+  <img src="https://img.shields.io/badge/v1.1.0-Release_Candidate-6b92a3" alt="v1.1.0 release candidate" />
+  <img src="https://img.shields.io/badge/Python-3-4eacb7" alt="Python 3" />
+  <img src="https://img.shields.io/badge/Runtime-Standard_Library-577c8d" alt="Python standard library" />
+  <img src="https://img.shields.io/badge/Manuscripts-Read_Only-51a691" alt="Read-only manuscripts" />
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick Start</a> ·
+  <a href="#what-v10-actually-does">Capabilities</a> ·
+  <a href="#validation-and-release-gates">Validation</a> ·
+  <a href="#security-and-privacy">Security</a> ·
+  <a href="RELEASE_NOTES_v1.1.0.md">v1.1 Release Notes</a>
+</p>
+
+---
+
 # CanonGuard / Story Architect
 
 **Evidence-first, read-only manuscript intelligence and continuity review.**
 **Stable release:** `v1.0.0` · **Runtime:** Python 3 (standard library) · **Interface:** JSON CLI
+
+> **Release status:** The repository also includes [v1.1.0 release-candidate notes](RELEASE_NOTES_v1.1.0.md) and a [migration guide](MIGRATION_v1.1.0.md). These documents state that the v1.1.0 stable merge and tag remain pending; do not treat that candidate as a published stable release.
 
 > **CanonGuard finds and explains evidence. It does not decide canon.**
 
